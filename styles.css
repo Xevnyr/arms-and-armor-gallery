@@ -1,0 +1,58 @@
+#gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.card {
+  border: 1px solid #ccc;
+  padding: 0.75rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.card h2 {
+  font-size: 1rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.hidden {
+  display: none;
+}
+
+#details {
+  padding: 1rem;
+}
+
+#details img {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  background: #eee;
+}
+
+#details button {
+  margin-bottom: 1rem;
+}
+
+#gallery.hidden,
+#controls.hidden,
+#details.hidden {
+  display: none;
+}
