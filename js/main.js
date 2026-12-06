@@ -1,9 +1,12 @@
+// Starts the app: search, filters, gallery, details, and favorites navigation.
+
 import { fetchAllObjects } from "./api.js";
 import { renderGallery } from "./gallery.js";
 import { filterByMuseum, filterByDate, buildDateOptions } from "./search.js";
 import { showDetails } from "./details.js";
 import { getFavorites } from "./storage.js";
 
+// Latest search results from both museums (before filters).
 let currentItems = [];
 
 async function loadGallery(query) {

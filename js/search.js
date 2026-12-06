@@ -1,3 +1,5 @@
+// Filters gallery items by museum and date range.
+
 export function filterByMuseum(items, museumValue) {
   if (museumValue === "all") {
     return items;

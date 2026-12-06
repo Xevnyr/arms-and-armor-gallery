@@ -1,3 +1,5 @@
+// Renders gallery cards and handles card clicks.
+
 export function renderGallery(items, onCardClick) {
   const gallery = document.getElementById("gallery");
 

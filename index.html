@@ -3,14 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore historical weapons and armor from the Metropolitan Museum of Art and the Rijksmuseum"
+    />
+    <meta name="author" content="Emmanuel Garcia" />
     <title>Arms and Armor Gallery</title>
-    <link rel="stylesheet" href="styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lato:wght@400;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="styles.css" />
     <link rel="icon" href="images/shield.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -31,9 +36,15 @@
       </nav>
     </header>
     <main>
-      <section id="controls">
-        <input type="text" id="search-input" placeholder="Search..." />
-        <button id="search-btn">Search</button>
+      <div id="controls">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search..."
+          aria-label="Search weapons and armor"
+        />
+
+        <button id="search-btn" aria-label="Search">Search</button>
 
         <select id="museum-filter">
           <option value="all">All</option>
@@ -44,9 +55,9 @@
         <select id="date-filter">
           <option value="all">All dates</option>
         </select>
-      </section>
-      <section id="gallery"></section>
-      <section id="details" class="hidden"></section>
+      </div>
+      <div id="gallery"></div>
+      <div id="details" class="hidden"></div>
     </main>
 
     <script type="module" src="js/main.js"></script>

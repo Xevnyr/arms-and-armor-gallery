@@ -90,6 +90,14 @@ main {
   box-shadow: var(--shadow);
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
 #controls input,
 #controls select,
 #controls button {
@@ -133,6 +141,7 @@ main {
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease;
+  animation: fadeInUp 0.35s ease both;
 }
 
 .card:hover {
@@ -224,5 +233,16 @@ main {
   #controls select,
   #controls button {
     width: 100%;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

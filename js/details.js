@@ -1,3 +1,5 @@
+// Shows one object in the details view and manages favorites buttons.
+
 import { addFavorite, removeFavorite, isFavorite } from "./storage.js";
 
 export function showDetails(item, onBack) {

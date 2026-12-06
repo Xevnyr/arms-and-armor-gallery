@@ -1,3 +1,5 @@
+// Save and read favorite objects with localStorage.
+
 const FAVORITES_KEY = "arms-armor-favorites";
 
 export function getFavorites() {
@@ -6,8 +8,7 @@ export function getFavorites() {
 
   try {
     return JSON.parse(raw);
-  } catch (error) {
-    console.error("Error reading favorites:", error);
+  } catch {
     return [];
   }
 }

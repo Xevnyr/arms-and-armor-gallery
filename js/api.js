@@ -1,14 +1,14 @@
+// Fetches objects from Met Museum and Rijksmuseum APIs,
+// then normalizes them into one shared format for the app.
+
 const MET_SEARCH_URL =
   "https://collectionapi.metmuseum.org/public/collection/v1.1/search";
 const MET_OBJECT_URL =
   "https://collectionapi.metmuseum.org/public/collection/v1/objects";
 
-//////////////////
-
 const RIJKS_SEARCH_URL = "https://data.rijksmuseum.nl/search/collection";
 
-//////////////////
-
+// Search Met Arms and Armor, then load details for the first results.
 export async function fetchMetObjects(query = "sword", limit = 10) {
   try {
     const searchUrl = `${MET_SEARCH_URL}?departmentId=4&q=${encodeURIComponent(query)}`;
@@ -37,14 +37,12 @@ export async function fetchMetObjects(query = "sword", limit = 10) {
     }
 
     return objects;
-  } catch (error) {
-    console.error("Error fetching Met Museum objects:", error);
+  } catch {
     return [];
   }
 }
 
-////////////////
-
+// Search Rijksmuseum, then resolve each object with Linked Art JSON.
 export async function fetchRijksObjects(query = "sword", limit = 10) {
   try {
     const searchUrl = `${RIJKS_SEARCH_URL}?type=${encodeURIComponent(query)}&imageAvailable=true`;
@@ -72,16 +70,12 @@ export async function fetchRijksObjects(query = "sword", limit = 10) {
     }
 
     return objects;
-  } catch (error) {
-    console.error("Error fetching Rijkmuseum objects:", error);
+  } catch {
     return [];
   }
 }
 
-///////////////
-// Convert Both API formats into one object format
-///////////////
-
+// Convert a Met Museum object into the app's shared shape.
 function normalizeMetObject(obj) {
   return {
     id: `met-${obj.objectID}`,
@@ -96,6 +90,7 @@ function normalizeMetObject(obj) {
   };
 }
 
+// Convert a Rijksmuseum Linked Art object into the app's shared shape.
 function normalizeRijksObject(obj) {
   const rawId = obj.id ? obj.id.split("/").pop() : "unknown";
 
@@ -159,6 +154,7 @@ function normalizeRijksObject(obj) {
   };
 }
 
+// Load both museums in parallel and return one combined list.
 export async function fetchAllObjects(query = "sword", limitPerMuseum = 6) {
   const [metRaw, rijksRaw] = await Promise.all([
     fetchMetObjects(query, limitPerMuseum),
