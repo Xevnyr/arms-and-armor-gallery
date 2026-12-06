@@ -1,0 +1,25 @@
+{
+  "name": "arms-and-armor-gallery",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "lint": "eslint js/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Xevnyr/arms-and-armor-gallery.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Xevnyr/arms-and-armor-gallery/issues"
+  },
+  "homepage": "https://github.com/Xevnyr/arms-and-armor-gallery#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
+}
